@@ -1,46 +1,56 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Work_Sans, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+
+import SmoothScroll from "../components/SmoothScroll";
+import CursorBubble from "../components/CursorBubble";
+import Navbar from "../components/Navbar";
+
+import "./styles/base.css";
+import "./styles/navbar.css";
+import "./styles/cursor.css";
+import "./styles/hero.css";
+import "./styles/horizontal-words.css";
+import "./styles/motion-cards.css";
+import "./styles/marquee.css";
+import "./styles/footer.css";
+import "./styles/responsive.css";
 
 const playfair = Playfair_Display({
-  subsets: ["latin"],
   variable: "--font-display",
-  display: "swap",
+  subsets: ["latin"],
 });
 
 const workSans = Work_Sans({
-  subsets: ["latin"],
   variable: "--font-body",
-  display: "swap",
+  subsets: ["latin"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
   variable: "--font-mono",
-  display: "swap",
+  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://tseries.com"),
-  title: "T-Series — India's No.1 Music Label",
+  title: "T-Series | The Sound of a Billion Stories",
   description:
-    "From Bollywood blockbusters to regional chartbusters — T-Series brings the rhythm of India to the world.",
+    "From timeless melodies to chart-topping hits — T-Series brings the rhythm of India to the world, across music, films, and digital entertainment.",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html
       lang="en"
       className={`${playfair.variable} ${workSans.variable} ${jetbrainsMono.variable}`}
     >
       <body>
+        <SmoothScroll />
+        <CursorBubble />
         <Navbar />
-        <main>{children}</main>
-        <Footer />
+        {children}
       </body>
     </html>
   );

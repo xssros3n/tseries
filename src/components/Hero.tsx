@@ -1,137 +1,123 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Play, CaretDown } from "phosphor-react";
+import { gsap } from "gsap";
 
 export default function Hero() {
-  const heroRef = useRef<HTMLDivElement>(null);
+  const bgRef = useRef<HTMLDivElement>(null);
+  const glowRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const hero = heroRef.current;
-    if (!hero) return;
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
+      tl.from(".hero__badge", { opacity: 0, y: 20, duration: 0.8 })
+        .from(
+          ".hero__line",
+          { opacity: 0, y: 60, duration: 1 },
+          "-=0.4"
+        )
+        .from(
+          ".hero__sub",
+          { opacity: 0, y: 30, duration: 0.8 },
+          "-=0.6"
+        )
+        .from(
+          ".hero__cta",
+          { opacity: 0, y: 20, duration: 0.6, stagger: 0.1 },
+          "-=0.4"
+        )
+        .from(
+          ".hero__stats",
+          { opacity: 0, y: 30, duration: 0.8 },
+          "-=0.2"
+        )
+        .from(
+          ".hero__scroll",
+          { opacity: 0, y: 10, duration: 0.6 },
+          "-=0.2"
+        );
+    }, contentRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      const x = (e.clientX / window.innerWidth - 0.5) * 3;
-      const y = (e.clientY / window.innerHeight - 0.5) * 3;
-      hero.style.setProperty("--px", `${x}px`);
-      hero.style.setProperty("--py", `${y}px`);
+      if (!bgRef.current || !glowRef.current) return;
+      const x = (e.clientX / window.innerWidth - 0.5) * 20;
+      const y = (e.clientY / window.innerHeight - 0.5) * 20;
+      gsap.to(bgRef.current, { x, y, duration: 0.6, ease: "power2.out" });
+      gsap.to(glowRef.current, { x: x * 0.5, y: y * 0.5, duration: 0.6, ease: "power2.out" });
     };
+
     window.addEventListener("mousemove", handleMouseMove);
-
-    const content = contentRef.current;
-    if (content) {
-      const children = content.children;
-      Array.from(children).forEach((el, i) => {
-        (el as HTMLElement).style.opacity = "0";
-        (el as HTMLElement).style.transform = "translateY(30px)";
-        setTimeout(() => {
-          (el as HTMLElement).style.transition =
-            "all 0.9s cubic-bezier(0.16, 1, 0.3, 1)";
-          (el as HTMLElement).style.opacity = "1";
-          (el as HTMLElement).style.transform = "translateY(0)";
-        }, 400 + i * 150);
-      });
-    }
-
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
   return (
-    <section
-      ref={heroRef}
-      className="relative z-10 flex min-h-screen items-center overflow-hidden"
-    >
-      {/* Background */}
-      <div className="absolute inset-0 -z-10">
+    <section className="hero-section">
+      <div className="hero-bg" ref={bgRef}>
         <img
-          src="https://i.ytimg.com/vi/zAEA3h529ZU/maxresdefault.jpg"
+          src="https://i.ytimg.com/vi/n90OVV69e9A/maxresdefault.jpg"
           alt=""
-          className="h-full w-full object-cover"
-          style={{
-            filter: "brightness(0.3) saturate(1.3)",
-            transform:
-              "translate(calc(var(--px, 0) * -0.5), calc(var(--py, 0) * -0.5)) scale(1.08)",
-            transition: "transform 0.15s ease-out",
-          }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-dark-base/95 via-dark-base/70 to-dark-base/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-dark-base via-dark-base/30 to-transparent" />
       </div>
+      <div className="hero-ambient-glow" ref={glowRef} />
+      <div className="hero-overlay" />
 
-      {/* Ambient red glow */}
-      <div
-        className="absolute -left-40 top-1/3 h-[500px] w-[500px] -translate-y-1/2 rounded-full opacity-20 blur-[120px]"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(239,26,38,0.4) 0%, transparent 70%)",
-          transform: "translate(calc(var(--px, 0) * 0.3), calc(var(--py, 0) * 0.3))",
-          transition: "transform 0.15s ease-out",
-        }}
-      />
+      <div className="hero-content" ref={contentRef}>
+        <div className="hero-text-wrapper">
+          <div className="hero-badge hero__badge">
+            <span className="hero-badge-text">India's Biggest Music Label</span>
+          </div>
 
-      {/* Content */}
-      <div className="mx-auto w-full max-w-[1440px] px-8 pb-32 pt-32 md:px-12 lg:px-16">
-        <div ref={contentRef} className="max-w-3xl">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-brand">
-              India&apos;s Biggest Music Label
-            </span>
-          
-
-          <h1 className="font-display text-[clamp(2.8rem,9vw,7.5rem)] font-bold italic leading-[0.95] tracking-tight text-white">
-            The Rhythm
-            <br />
-            <span className="not-italic text-brand">of India</span>
+          <h1 className="hero-title hero__line">
+            The Sound of<br />
+            a <span className="brand-text">Billion</span> Stories
           </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-gray-400 md:text-lg">
-            From Bollywood blockbusters to regional chartbusters — 
-            entertaining billions across the globe for over four decades.
+          <p className="hero-subtitle hero__sub">
+            From timeless melodies to chart-topping hits — T-Series brings the
+            rhythm of India to the world, across music, films, and digital
+            entertainment.
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <a
-              href="/music"
-              className="group inline-flex items-center gap-3 rounded-full bg-brand px-8 py-3.5 text-sm font-semibold uppercase tracking-wider text-white transition-all duration-500 hover:bg-brand-dark hover:shadow-[0_0_40px_rgba(239,26,38,0.25)]"
-            >
-              <Play size={18} weight="fill" />
+          <div className="hero-cta-group hero__cta">
+            <a href="/music" className="hero-cta-primary">
               Explore Music
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
             </a>
-            <a
-              href="/videos"
-              className="inline-flex items-center gap-2 rounded-full border border-gray-700 px-8 py-3.5 text-sm font-medium text-gray-400 transition-all duration-300 hover:border-gray-400 hover:text-white"
-            >
+            <a href="/videos" className="hero-cta-secondary">
               Watch Videos
             </a>
           </div>
 
-          <div className="mt-16 flex flex-wrap items-center gap-8 md:gap-12">
-            {[
-              { value: "300M+", label: "YouTube Subs" },
-              { value: "35K+", label: "Audio Titles" },
-              { value: "43", label: "Years Legacy" },
-            ].map((stat) => (
-              <div key={stat.label}>
-                <span className="font-display text-3xl font-bold italic text-white md:text-4xl">
-                  {stat.value}
-                </span>
-                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.1em] text-gray-600">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
+          <div className="hero-stats hero__stats">
+            <div className="hero-stat">
+              <div className="hero-stat-value">350M+</div>
+              <div className="hero-stat-label">Subscribers</div>
+            </div>
+            <div className="hero-stat">
+              <div className="hero-stat-value">300B+</div>
+              <div className="hero-stat-label">Video Views</div>
+            </div>
+            <div className="hero-stat">
+              <div className="hero-stat-value">700K+</div>
+              <div className="hero-stat-label">Songs Released</div>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2">
-        <div className="flex flex-col items-center gap-2">
-          <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.3em] text-gray-600">
-            Scroll
-          </span>
-          <CaretDown size={16} className="text-gray-600" />
-        </div>
+      <div className="hero-scroll-indicator hero__scroll">
+        <span>Scroll</span>
+        <svg className="hero-scroll-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <path d="M12 5v14M5 12l7 7 7-7" />
+        </svg>
       </div>
     </section>
   );

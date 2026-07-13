@@ -1,78 +1,66 @@
 export default function Footer() {
-  const year = new Date().getFullYear();
-
-  const columns = [
-    {
-      title: "Videos",
-      links: ["Kids Hut", "Bollywood Classics", "Bhakti Sagar", "Apna Punjab", "Pop Chartbusters", "Regional"],
-    },
-    {
-      title: "Music",
-      links: ["Bollywood", "Punjabi", "Regional", "Devotional", "Bhojpuri", "Pop"],
-    },
-    {
-      title: "Company",
-      links: ["About Us", "Movie Production", "Careers", "News", "Scheme of Merger"],
-    },
-    {
-      title: "Support",
-      links: ["Contact Us", "Privacy Policy", "Terms & Conditions", "Help / FAQs", "Public Notice"],
-    },
-  ];
-
   return (
-    <footer className="relative z-10 border-t border-dark-border bg-dark-surface">
-      <div className="mx-auto max-w-[1440px] px-8 py-20 md:px-12 lg:px-16">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-6">
-          <div className="lg:col-span-2">
-            <img src="/tseries-logo.png" alt="T-Series" className="mb-5 h-8 w-auto" />
-            <p className="max-w-xs text-sm leading-relaxed text-gray-500">
-              India&apos;s No.1 Music Label — bringing the rhythm of India to the world since 1983.
-            </p>
-            <p className="mt-4 font-display text-lg italic leading-relaxed text-gray-600">
-              &ldquo;Music can change the world&rdquo;
-            </p>
-          </div>
-          {columns.map((col) => (
-            <div key={col.title}>
-              <h4 className="mb-5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-gray-500">
-                {col.title}
-              </h4>
-              <ul className="space-y-3">
-                {col.links.map((link) => (
-                  <li key={link}>
-                    <a href="#" className="text-sm text-gray-600 transition-colors hover:text-white">
-                      {link}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+    <footer className="main-footer">
+      <div className="footer-grid">
+        <div className="footer-brand">
+          <img
+            src="/tseries-logo.png"
+            alt="T-Series"
+            style={{ height: 32, width: "auto" }}
+          />
+          <p>
+            India&apos;s largest music label &amp; film production company.
+            Bringing the rhythm of a billion stories to the world.
+          </p>
+          <div className="footer-quote">"The Sound of a Billion Stories"</div>
         </div>
 
-        <div className="mt-16 flex flex-col items-center justify-between gap-5 border-t border-dark-border pt-8 md:flex-row">
-          <p className="text-xs text-gray-600">
-            Copyright &copy; {year} T-Series Pvt. Ltd. All Rights Reserved.
-          </p>
-          <div className="flex gap-6">
-            {[
-              { label: "Facebook", href: "https://www.facebook.com/tseriesmusic" },
-              { label: "Twitter", href: "https://twitter.com/TSeries" },
-              { label: "YouTube", href: "https://www.youtube.com/user/tseries" },
-              { label: "Instagram", href: "https://instagram.com/tseries.official" },
-            ].map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs text-gray-600 transition-colors hover:text-white"
-              >
-                {s.label}
-              </a>
-            ))}
-          </div>
+        <div className="footer-column">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/music">Music</a></li>
+            <li><a href="/videos">Videos</a></li>
+            <li><a href="/artists">Artists</a></li>
+            <li><a href="/news">News</a></li>
+          </ul>
+        </div>
+
+        <div className="footer-column">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/careers">Careers</a></li>
+          </ul>
+        </div>
+
+        <div className="footer-column">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Copyright</a></li>
+          </ul>
+        </div>
+
+        <div className="footer-column">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="https://www.youtube.com/user/tseries" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="https://instagram.com/tseries.official" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://twitter.com/TSeries" target="_blank" rel="noopener noreferrer">Twitter</a></li>
+            <li><a href="https://www.facebook.com/tseries" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="footer-bottom">
+        <p>&copy; {new Date().getFullYear()} T-Series. All rights reserved.</p>
+        <div className="footer-social">
+          <a href="https://www.youtube.com/user/tseries" target="_blank" rel="noopener noreferrer">YT</a>
+          <a href="https://instagram.com/tseries.official" target="_blank" rel="noopener noreferrer">IG</a>
+          <a href="https://twitter.com/TSeries" target="_blank" rel="noopener noreferrer">X</a>
+          <a href="https://www.facebook.com/tseries" target="_blank" rel="noopener noreferrer">FB</a>
         </div>
       </div>
     </footer>

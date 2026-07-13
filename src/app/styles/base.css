@@ -1,0 +1,94 @@
+:root {
+  --color-brand: #EF1A26;
+  --color-brand-dark: #B8101A;
+  --color-brand-light: #FF4444;
+  --color-dark-base: #030303;
+  --color-dark-surface: #080808;
+  --color-dark-elevated: #111111;
+  --color-dark-card: #181818;
+  --color-dark-border: #222222;
+  --color-white: #ffffff;
+  --color-black: #030303;
+  --color-gray-100: #e5e5e5;
+  --color-gray-200: #cccccc;
+  --color-gray-300: #a3a3a3;
+  --color-gray-400: #808080;
+  --color-gray-500: #666666;
+  --color-gray-600: #4d4d4d;
+  --color-red-dark: #8B0000;
+  --color-gold: #D4A843;
+
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Work Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --bg-color: var(--color-dark-base);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+::selection {
+  background-color: var(--color-brand);
+  color: var(--color-white);
+}
+
+img, svg, video, canvas {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body {
+  background-color: var(--color-dark-base);
+  font-family: var(--font-body);
+  color: var(--color-white);
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse 70% 40% at 50% -10%, rgba(239, 26, 38, 0.06) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+::-webkit-scrollbar { width: 0; display: none; }
+
+.content-section {
+  padding: 120px 20px 0;
+  text-align: center;
+}
+
+.display {
+  font-family: var(--font-display);
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 40s linear infinite; }
+
+html.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-scrolling iframe { pointer-events: none; }

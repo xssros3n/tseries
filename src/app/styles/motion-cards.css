@@ -1,0 +1,116 @@
+.motion-cards-section {
+  position: relative;
+  width: 100%;
+  padding: 140px 60px 100px;
+  text-align: center;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.motion-cards__heading {
+  max-width: 900px;
+  margin: 0 auto 60px;
+  position: relative;
+}
+
+.motion-cards__title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--color-white);
+}
+
+.motion-cards__title .brand-text {
+  font-style: normal;
+  color: var(--color-brand);
+}
+
+.motion-cards__subtitle {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  color: var(--color-gray-400);
+  margin-top: 20px;
+  line-height: 1.6;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.motion-cards__area {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  height: 520px;
+  margin: 40px auto 60px;
+}
+
+.motion-cards__cards {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+.motion-card {
+  position: relative;
+  width: 17vw;
+  height: 22vw;
+  min-width: 180px;
+  min-height: 240px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  cursor: default;
+}
+
+.motion-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.motion-card--1 { transform: rotate(-6deg); margin-right: -2vw; z-index: 1; }
+.motion-card--2 { transform: rotate(6deg); margin-right: -2vw; left: -2rem; bottom: -2rem; z-index: 2; }
+.motion-card--3 { transform: rotate(-4deg); margin-right: -2vw; left: -3rem; z-index: 3; }
+.motion-card--4 { transform: rotate(5deg); z-index: 4; bottom: -2rem; left: -3.5rem; }
+
+.motion-card__floating-labels {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.motion-card__floating-label {
+  position: absolute;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border-bottom-left-radius: 0;
+  z-index: 10;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  pointer-events: auto;
+  cursor: default;
+}
+
+.motion-card__label--red { background: var(--color-brand); color: var(--color-white); top: 30%; left: 25%; }
+.motion-card__label--gold { background: var(--color-gold); color: var(--color-black); top: 68%; left: 50%; }
+.motion-card__label--white { background: var(--color-white); color: var(--color-black); top: 45%; left: 85%; }
+
+@media (max-width: 900px) {
+  .motion-cards-section { padding: 80px 20px 60px; }
+  .motion-cards__area { height: 400px; }
+  .motion-card { width: 28vw; height: 36vw; min-width: 140px; min-height: 180px; }
+}
