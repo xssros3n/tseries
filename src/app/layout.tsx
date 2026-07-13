@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Work_Sans, JetBrains_Mono } from "next/font/google";
 
+import Preloader from "../components/Preloader";
 import SmoothScroll from "../components/SmoothScroll";
 import CursorBubble from "../components/CursorBubble";
 import Navbar from "../components/Navbar";
@@ -8,6 +9,7 @@ import Navbar from "../components/Navbar";
 import "./styles/base.css";
 import "./styles/navbar.css";
 import "./styles/cursor.css";
+import "./styles/preloader.css";
 import "./styles/hero.css";
 import "./styles/variable-fonts-marquee.css";
 import "./styles/motion-cards.css";
@@ -47,6 +49,7 @@ export default function RootLayout({
       className={`${playfair.variable} ${workSans.variable} ${jetbrainsMono.variable}`}
     >
       <body>
+        <Preloader />
         <SmoothScroll />
         <CursorBubble />
         <Navbar />
