@@ -9,7 +9,7 @@ import "./styles/base.css";
 import "./styles/navbar.css";
 import "./styles/cursor.css";
 import "./styles/hero.css";
-import "./styles/horizontal-words.css";
+import "./styles/variable-fonts-marquee.css";
 import "./styles/motion-cards.css";
 import "./styles/marquee.css";
 import "./styles/footer.css";

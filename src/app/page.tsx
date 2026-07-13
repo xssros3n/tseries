@@ -1,6 +1,6 @@
 import Hero from "../components/Hero";
-import HorizontalWords from "../components/HorizontalWords";
 import MotionCards from "../components/MotionCards";
+import VariableFontsMarquee from "../components/VariableFontsMarquee";
 import DoubleMarquee from "../components/DoubleMarquee";
 import Footer from "../components/Footer";
 
@@ -9,7 +9,7 @@ export default function Home() {
     <main>
       <Hero />
       <MotionCards />
-      <HorizontalWords />
+      <VariableFontsMarquee />
       <DoubleMarquee />
       <Footer />
     </main>

@@ -1,0 +1,97 @@
+@font-face {
+  font-family: "Big Shoulders Display";
+  src: url("/fonts/BigShouldersDisplay.ttf") format("woff2-variations");
+  font-weight: 100 900;
+}
+
+.variable-marquee-section {
+  width: 100%;
+  height: 150vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--color-dark-base);
+}
+
+.variable-marquee-container {
+  position: relative;
+  width: 125%;
+  height: 250px;
+  display: flex;
+  gap: 1em;
+  margin-bottom: 1em;
+  overflow: hidden;
+}
+
+.variable-marquee-container:nth-child(even) {
+  align-self: flex-end;
+}
+
+.variable-marquee-track {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 1em;
+}
+
+#vm-1 .variable-marquee-track,
+#vm-3 .variable-marquee-track {
+  left: -15%;
+}
+
+.variable-marquee-item {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.variable-marquee-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.variable-marquee-item.with-text {
+  flex: 1.5;
+}
+
+.variable-marquee-item h1 {
+  font-family: "Big Shoulders Display", sans-serif;
+  text-transform: uppercase;
+  font-size: clamp(60px, 10vw, 140px);
+  font-weight: 100;
+  color: var(--color-white);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.variable-marquee-item h1 .char {
+  display: inline-block;
+}
+
+@media (max-width: 900px) {
+  .variable-marquee-section {
+    height: 100vh;
+  }
+  .variable-marquee-container {
+    width: 250%;
+    height: 150px;
+  }
+  #vm-2 .variable-marquee-track,
+  #vm-4 .variable-marquee-track {
+    left: -35%;
+  }
+  .variable-marquee-item.with-text {
+    flex: 1;
+  }
+  .variable-marquee-item h1 {
+    font-size: 60px;
+  }
+}
