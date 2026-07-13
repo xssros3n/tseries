@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
-import { Anton, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Playfair_Display, Work_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
-const anton = Anton({
-  weight: "400",
+const playfair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const workSans = Work_Sans({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
@@ -27,13 +26,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://tseries.com"),
   title: "T-Series — India's No.1 Music Label",
   description:
-    "Experience the best of Bollywood, Pop, Regional, and Devotional music. T-Series is India's largest music label & film production company.",
-  openGraph: {
-    title: "T-Series — India's No.1 Music Label",
-    description:
-      "Experience the best of Bollywood, Pop, Regional, and Devotional music.",
-    images: ["/og-image.jpg"],
-  },
+    "From Bollywood blockbusters to regional chartbusters — T-Series brings the rhythm of India to the world.",
 };
 
 export default function RootLayout({
@@ -42,7 +35,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      className={`${playfair.variable} ${workSans.variable} ${jetbrainsMono.variable}`}
     >
       <body>
         <Navbar />

@@ -1,50 +1,44 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { List, X } from "phosphor-react";
+import { useEffect, useState } from "react";
 
 const navLinks = [
-  { label: "Music", href: "#music" },
-  { label: "Videos", href: "#videos" },
-  { label: "Artists", href: "#artists" },
-  { label: "News", href: "#news" },
-  { label: "About", href: "#about" },
+  { label: "Home", href: "/" },
+  { label: "Music", href: "/music" },
+  { label: "Videos", href: "/videos" },
+  { label: "Artists", href: "/artists" },
+  { label: "News", href: "/news" },
+  { label: "About", href: "/about" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
     <header
-      ref={navRef}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${
         scrolled
-          ? "bg-dark-base/95 backdrop-blur-md shadow-[0_1px_0_rgba(255,255,255,0.06)]"
+          ? "bg-dark-base/90 backdrop-blur-lg shadow-[0_1px_0_rgba(255,255,255,0.04)]"
           : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-6 md:px-12 lg:px-16">
-        <a
-          href="/"
-          className="flex items-center gap-2 text-xl font-bold tracking-tight text-white"
-        >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded bg-brand text-sm font-black text-white">
-            T
-          </span>
-          <span className="hidden font-display text-2xl uppercase tracking-wider sm:inline">
-            T-Series
-          </span>
+      <nav className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-8 md:px-12 lg:px-16">
+        <a href="/" className="flex items-center gap-3">
+          <img
+            src="/tseries-logo.png"
+            alt="T-Series"
+            className="h-8 w-auto md:h-10"
+          />
         </a>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-10 md:flex">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -52,18 +46,18 @@ export default function Navbar() {
               className="group relative text-sm font-medium tracking-wide text-gray-300 transition-colors hover:text-white"
             >
               {link.label}
-              <span className="absolute -bottom-1 left-0 h-[2px] w-0 bg-brand transition-all duration-300 group-hover:w-full" />
+              <span className="absolute -bottom-1 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-brand transition-all duration-300 group-hover:w-full" />
             </a>
           ))}
         </div>
 
         <div className="flex items-center gap-4">
-          <div className="hidden items-center gap-3 sm:flex">
+          <div className="hidden items-center gap-4 sm:flex">
             <a
               href="https://www.youtube.com/user/tseries"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 transition-colors hover:text-white"
+              className="text-gray-500 transition-colors hover:text-white"
               aria-label="YouTube"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -74,7 +68,7 @@ export default function Navbar() {
               href="https://instagram.com/tseries.official"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 transition-colors hover:text-white"
+              className="text-gray-500 transition-colors hover:text-white"
               aria-label="Instagram"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -87,28 +81,29 @@ export default function Navbar() {
             className="flex items-center justify-center text-white md:hidden"
             aria-label="Toggle menu"
           >
-            {mobileOpen ? <X size={24} /> : <List size={24} />}
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              {mobileOpen
+                ? <><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></>
+                : <><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" /></>
+              }
+            </svg>
           </button>
         </div>
       </nav>
 
       {mobileOpen && (
-        <div className="border-t border-dark-border bg-dark-base/98 backdrop-blur-md md:hidden">
-          <div className="flex flex-col gap-2 px-6 py-4">
+        <div className="border-t border-dark-border bg-dark-base/98 backdrop-blur-lg md:hidden">
+          <div className="flex flex-col gap-1 px-8 py-5">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="py-2 text-lg font-medium text-gray-300 transition-colors hover:text-white"
+                className="py-3 text-base font-medium text-gray-300 transition-colors hover:text-white"
               >
                 {link.label}
               </a>
             ))}
-            <div className="mt-4 flex gap-4 border-t border-dark-border pt-4">
-              <a href="https://www.youtube.com/user/tseries" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white">YouTube</a>
-              <a href="https://instagram.com/tseries.official" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white">Instagram</a>
-            </div>
           </div>
         </div>
       )}

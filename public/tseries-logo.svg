@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 140" fill="#EF1A26">
+  <defs>
+    <style>
+      .t-letter { font-family: 'Times New Roman', 'Georgia', serif; font-weight: bold; }
+      .series { font-family: 'Arial Black', 'Impact', sans-serif; font-weight: 900; letter-spacing: 1px; }
+      .subtitle { font-family: 'Arial', sans-serif; font-weight: bold; letter-spacing: 5px; }
+    </style>
+  </defs>
+  <text x="10" y="95" class="t-letter" font-size="130">T</text>
+  <text x="115" y="88" class="series" font-size="65">SERIES</text>
+  <text x="132" y="125" class="subtitle" font-size="13" fill="#EF1A26">MUSIC &amp; MOVIES</text>
+</svg>
