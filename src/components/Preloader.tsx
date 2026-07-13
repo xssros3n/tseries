@@ -36,26 +36,27 @@ export default function Preloader() {
       });
     }
 
-    animate(counter3, 5);
-    animate(document.querySelector(".counter-2")!, 6);
-    animate(document.querySelector(".counter-1")!, 2, 4);
+    animate(counter3, 2.5);
+    animate(document.querySelector(".counter-2")!, 3);
+    animate(document.querySelector(".counter-1")!, 1, 2);
 
     const tl = gsap.timeline();
 
     tl.to(".digit", {
       top: "-150px",
       stagger: { amount: 0.25 },
-      duration: 1,
+      duration: 0.5,
       ease: "power4.inOut",
     })
-    .from(".loader-1", { width: 0, duration: 6, ease: "power2.inOut" }, 0)
-    .from(".loader-2", { width: 0, delay: 1.9, duration: 2, ease: "power2.inOut" }, 0)
-    .to(".loader", { background: "none", duration: 0.1 }, 6)
-    .to(".loader-1", { x: 50, y: -50, duration: 0.5 }, 6)
-    .to(".loader-2", { rotate: 90, x: -100, y: 25, duration: 0.5 }, 6)
-    .to(".loader", { scale: 40, duration: 1, ease: "power2.inOut" }, 7)
-    .to(".loader", { rotate: 45, y: 500, x: 2000, duration: 1, ease: "power2.inOut" }, 7)
-    .to(".loading-screen", { opacity: 0, duration: 0.5, ease: "power1.inOut" }, 7.5);
+      .from(".loader-1", { width: 0, duration: 3, ease: "power2.inOut" }, 0)
+      .from(".loader-2", { width: 0, delay: 1, duration: 1, ease: "power2.inOut" }, 0)
+      .to(".loader", { background: "none", duration: 0.1 }, 3)
+      .to(".loader-2", { x: -100, y: -25, scaleX: 1.8, duration: 0.4 }, 3)
+      .to(".loader-1", { rotate: 90, x: 50, y: 75, duration: 0.4 }, 3)
+      .to(".loader-1, .loader-2", { backgroundColor: "#EF1A26", duration: 0.8, ease: "power1.inOut" }, 3.4)
+      .to(".loader", { scale: 40, duration: 0.6, ease: "power2.inOut" }, 4.2)
+      .to(".loader", { rotate: 45, y: 500, x: 2000, duration: 0.6, ease: "power2.inOut" }, 4.2)
+      .to(".loading-screen", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 4.8);
   }, []);
 
   return (
