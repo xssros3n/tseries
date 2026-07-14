@@ -11,6 +11,7 @@
   flex-direction: column;
   justify-content: center;
   background: var(--color-dark-base);
+  overflow-x: hidden;
 }
 
 .variable-marquee-container {
