@@ -43,18 +43,6 @@ export default function Hero() {
     return () => ctx.revert();
   }, []);
 
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!bgRef.current || !glowRef.current) return;
-      const x = (e.clientX / window.innerWidth - 0.5) * 20;
-      const y = (e.clientY / window.innerHeight - 0.5) * 20;
-      gsap.to(bgRef.current, { x, y, duration: 0.6, ease: "power2.out" });
-      gsap.to(glowRef.current, { x: x * 0.5, y: y * 0.5, duration: 0.6, ease: "power2.out" });
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
 
   return (
     <section className="hero-section">
@@ -96,20 +84,7 @@ export default function Hero() {
             </a>
           </div>
 
-          <div className="hero-stats hero__stats">
-            <div className="hero-stat">
-              <div className="hero-stat-value">350M+</div>
-              <div className="hero-stat-label">Subscribers</div>
-            </div>
-            <div className="hero-stat">
-              <div className="hero-stat-value">300B+</div>
-              <div className="hero-stat-label">Video Views</div>
-            </div>
-            <div className="hero-stat">
-              <div className="hero-stat-value">700K+</div>
-              <div className="hero-stat-label">Songs Released</div>
-            </div>
-          </div>
+          
         </div>
       </div>
 
