@@ -5,6 +5,7 @@ import Preloader from "../components/Preloader";
 import SmoothScroll from "../components/SmoothScroll";
 import Navbar from "../components/Navbar";
 
+import "./globals.css";
 import "./styles/base.css";
 import "./styles/navbar.css";
 import "./styles/preloader.css";
