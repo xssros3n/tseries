@@ -4,6 +4,7 @@ import { Playfair_Display, Work_Sans, JetBrains_Mono } from "next/font/google";
 import Preloader from "../components/Preloader";
 import SmoothScroll from "../components/SmoothScroll";
 import Navbar from "../components/Navbar";
+import PageTransition from "../components/PageTransition";
 
 import "./globals.css";
 import "./styles/base.css";
@@ -53,6 +54,7 @@ export default function RootLayout({
         <Preloader />
         <SmoothScroll />
         <Navbar />
+        <PageTransition />
         {children}
       </body>
     </html>
