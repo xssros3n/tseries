@@ -1,5 +1,6 @@
 import Hero from "../components/Hero";
 import { TrendingCarousel } from "../components/blocks/trending-carousel";
+import ArtistsSection from "../components/ArtistsSection";
 import MotionCards from "../components/MotionCards";
 import VariableFontsMarquee from "../components/VariableFontsMarquee";
 import DoubleMarquee from "../components/DoubleMarquee";
@@ -10,6 +11,7 @@ export default function Home() {
     <main>
       <Hero />
       <TrendingCarousel />
+      <ArtistsSection />
       <MotionCards />
       <VariableFontsMarquee />
       <DoubleMarquee />

@@ -1,0 +1,203 @@
+.artists-section {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: #030303;
+}
+
+.artists-track {
+  display: flex;
+  height: 100vh;
+  will-change: transform;
+}
+
+.artists-panel {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ─── Intro Panel ─── */
+
+.artists-intro {
+  background: #030303;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.artists-intro__content {
+  text-align: center;
+  max-width: 720px;
+  padding: 0 2rem;
+}
+
+.artists-intro__label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  color: #ef1a26;
+  margin-bottom: 1.5rem;
+}
+
+.artists-intro__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.artists-intro__word {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(3rem, 10vw, 8rem);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+  display: block;
+}
+
+.artists-intro__desc {
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 1.5vw, 1.125rem);
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 1.5rem;
+  line-height: 1.6;
+}
+
+/* ─── Artist Panel ─── */
+
+.artist-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  height: 100vh;
+  align-items: center;
+}
+
+.artist-info {
+  padding: 4rem;
+  position: relative;
+  z-index: 2;
+}
+
+.artist-counter {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: #ef1a26;
+  margin-bottom: 1.5rem;
+}
+
+.artist-name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.artist-name span {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.artist-subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 1.25vw, 1.125rem);
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.05em;
+}
+
+.artist-visual {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.artist-img {
+  width: min(40vh, 300px);
+  height: min(40vh, 300px);
+  background-size: cover;
+  background-position: center;
+  will-change: clip-path;
+  border-radius: 4px;
+  position: relative;
+  z-index: 2;
+}
+
+.artist-img-border {
+  position: absolute;
+  width: min(40vh, 300px);
+  height: min(40vh, 300px);
+  border: 1px solid rgba(239, 26, 38, 0.3);
+  border-radius: 4px;
+  transform: translate(12px, 12px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ─── Outro Panel ─── */
+
+.artists-outro {
+  background: #030303;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.artists-outro__content {
+  text-align: center;
+  max-width: 720px;
+  padding: 0 2rem;
+}
+
+.artists-outro__label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  color: #ef1a26;
+  margin-bottom: 1.5rem;
+}
+
+.artists-outro__heading {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.1;
+}
+
+/* ─── Responsive ─── */
+
+@media (max-width: 768px) {
+  .artist-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .artist-info {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .artist-visual {
+    height: 50vh;
+    order: -1;
+  }
+}

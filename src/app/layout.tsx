@@ -14,6 +14,7 @@ import "./styles/variable-fonts-marquee.css";
 import "./styles/motion-cards.css";
 import "./styles/marquee.css";
 import "./styles/footer.css";
+import "./styles/artists.css";
 import "./styles/responsive.css";
 
 const playfair = Playfair_Display({
