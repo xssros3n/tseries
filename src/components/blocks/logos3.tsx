@@ -75,13 +75,13 @@ const Logos3 = ({
   ],
 }: Logos3Props) => {
   return (
-    <section className="bg-black py-16 md:py-24 lg:py-32">
-      <div className="container flex flex-col items-center text-center">
-        <h1 className="my-6 text-2xl font-bold text-pretty lg:text-4xl" style={{ color: "var(--color-white)", fontFamily: "var(--font-display)", fontStyle: "italic" }}>
+    <section className="bg-black pt-16 md:pt-24 lg:pt-32">
+      <div className="container flex flex-col items-center text-center" style={{ paddingBottom: "2.5rem" }}>
+        <h1 className="text-2xl font-bold text-pretty lg:text-4xl" style={{ color: "var(--color-white)", fontFamily: "var(--font-display)", fontStyle: "italic" }}>
           {heading}
         </h1>
       </div>
-      <div className="pt-8 md:pt-12 lg:pt-16">
+      <div>
         <div className="relative mx-auto w-full max-w-screen-2xl overflow-hidden px-6">
           <Carousel
             opts={{ loop: true, duration: 40 }}
